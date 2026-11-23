@@ -3,7 +3,7 @@
   "pending": {
     "f15dbe7e28f248bd9449": {
       "first_pending_at": 1794183484.9393022,
-      "attempts": 2,
+      "attempts": 3,
       "paper": {
         "title": "ESA: Improving GPU Utilization with Elastic Isolation for ML Inference Services",
         "authors": [
@@ -27,7 +27,7 @@
     },
     "bfed0d27fef3d43e1879": {
       "first_pending_at": 1794183623.0885398,
-      "attempts": 2,
+      "attempts": 3,
       "paper": {
         "title": "Chameleon+: A Heterogeneous and Disaggregated Accelerator System for Efficient RAG Serving",
         "authors": [
@@ -54,7 +54,7 @@
     },
     "ca1b136a1f9d28e4c80f": {
       "first_pending_at": 1794183686.0555604,
-      "attempts": 2,
+      "attempts": 3,
       "paper": {
         "title": "An AI-native experimental laboratory for autonomous biomolecular operations",
         "authors": [
@@ -81,7 +81,7 @@
     },
     "cca3253ddae344939ccf": {
       "first_pending_at": 1794788484.8671844,
-      "attempts": 1,
+      "attempts": 2,
       "paper": {
         "title": "Erasynth: Improving Quantum Uncomputation with Structural Measurements",
         "authors": [
@@ -108,7 +108,7 @@
     },
     "f3d81e423466653746b5": {
       "first_pending_at": 1794788503.4311988,
-      "attempts": 1,
+      "attempts": 2,
       "paper": {
         "title": "Unipool: Efficient Management of Pre-Provisioned Resources for Container Platforms",
         "authors": [
@@ -133,7 +133,7 @@
     },
     "854b588be78d8ad2cd75": {
       "first_pending_at": 1794788511.0470483,
-      "attempts": 1,
+      "attempts": 2,
       "paper": {
         "title": "LinAC: Exposing Reduction Parallelism in Linear Attention through Affine Composition",
         "authors": [
@@ -159,7 +159,7 @@
     },
     "c9074fb29b39e3c45c9f": {
       "first_pending_at": 1794788565.8311992,
-      "attempts": 1,
+      "attempts": 2,
       "paper": {
         "title": "The 1/W Law: Context Length is the Dominant Energy Lever in LLM Inference Fleets",
         "authors": [
@@ -185,7 +185,7 @@
     },
     "0c744e396bf77f009797": {
       "first_pending_at": 1794788634.0739112,
-      "attempts": 1,
+      "attempts": 2,
       "paper": {
         "title": "Evaluating In-Network Collectives for AI/ML Workloads with ATLAHS",
         "authors": [
@@ -209,7 +209,7 @@
     },
     "43f4be273423a1da6734": {
       "first_pending_at": 1794788651.559771,
-      "attempts": 1,
+      "attempts": 2,
       "paper": {
         "title": "The Kernel Always Knows: Understanding Isolation via Kernel Objects",
         "authors": [
@@ -231,7 +231,7 @@
     },
     "16c4601ddc4433a0d69d": {
       "first_pending_at": 1794788653.9713185,
-      "attempts": 1,
+      "attempts": 2,
       "paper": {
         "title": "On Evaluating Performance of LLM Inference Systems",
         "authors": [
@@ -256,7 +256,7 @@
     },
     "d7a392d5e4c15a3a5344": {
       "first_pending_at": 1794788674.736076,
-      "attempts": 1,
+      "attempts": 2,
       "paper": {
         "title": "QPAR: A Plug-In Parallel Framework for Qubit Routing",
         "authors": [
@@ -276,6 +276,342 @@
         "id": "d7a392d5e4c15a3a5344",
         "urls": [
           "https://www.computer.org/csdl/proceedings-article/sc/2026/478900b916/2lkuAMQ9wLC"
+        ]
+      },
+      "status": "pending_abstract"
+    },
+    "3735d29ac3a99d1b4ec2": {
+      "first_pending_at": 1795393359.902521,
+      "attempts": 1,
+      "paper": {
+        "title": "AC-STRR: Training-Aware Visual Token Reduction for Scalable High-Resolution Medical Vision-Language Models",
+        "authors": [
+          "Y Tian",
+          "Y Yin",
+          "X Chu",
+          "Y Yu",
+          "H Xu",
+          "B Li",
+          "C Wu"
+        ],
+        "abstract": "High-resolution chest radiographs produce long visual-token sequences that increase large vision-language model (LVLM) fine-tuning and prefill costs. We present Anchor-Context Simplified Token Retention and Reduction (AC-STRR) …",
+        "url": "https://www.computer.org/csdl/proceedings-article/sc-w/2026/122100c731/2lkuGKYNxLy",
+        "venue": "",
+        "scholar_profiles": [
+          "mY7MWXMAAAAJ",
+          "BZHzIFIAAAAJ"
+        ],
+        "id": "3735d29ac3a99d1b4ec2",
+        "urls": [
+          "https://www.computer.org/csdl/proceedings-article/sc-w/2026/122100c731/2lkuGKYNxLy"
+        ]
+      },
+      "status": "pending_abstract"
+    },
+    "26d6e8bc2e0852d4f4e1": {
+      "first_pending_at": 1795393373.722556,
+      "attempts": 1,
+      "paper": {
+        "title": "Kairos: Efficient High-Threshold Asynchronous Distributed Key Generation from Lightweight Cryptography",
+        "authors": [
+          "X Xing",
+          "Y Liu",
+          "Z Li",
+          "J Liu",
+          "Y Yang",
+          "Y Lu",
+          "S Bian",
+          "Z Guan"
+        ],
+        "abstract": "Asynchronous distributed key generation (ADKG) bootstraps threshold cryptosystems by robustly generating threshold public and private key pairs. This primitive is a fundamental building block for distributed algorithms such as random …",
+        "url": "https://dl.acm.org/doi/abs/10.1145/3830454.3832655",
+        "venue": "",
+        "scholar_profiles": [
+          "9vpiYDIAAAAJ"
+        ],
+        "id": "26d6e8bc2e0852d4f4e1",
+        "urls": [
+          "https://dl.acm.org/doi/abs/10.1145/3830454.3832655"
+        ]
+      },
+      "status": "pending_abstract"
+    },
+    "ca95edfa40077f56352d": {
+      "first_pending_at": 1795393391.1175368,
+      "attempts": 1,
+      "paper": {
+        "title": "Transparent and Unified CPU-GPU Snapshots for LLM Inference Platforms",
+        "authors": [
+          "R Stoyanov",
+          "VJ Spišaková",
+          "F Finn",
+          "D Feigin",
+          "A Vagin"
+        ],
+        "abstract": "Inference platforms often need to free GPUs held by inactive model servers. Scaling them to zero, however, makes each new replica repeat costly model loading and initialization. Our production measurements show that engine initialization can take …",
+        "url": "https://radostin.io/files/stoyanov-middleware-2026.pdf",
+        "venue": "",
+        "scholar_profiles": [
+          "aNVwYMAAAAAJ"
+        ],
+        "id": "ca95edfa40077f56352d",
+        "urls": [
+          "https://radostin.io/files/stoyanov-middleware-2026.pdf"
+        ]
+      },
+      "status": "pending_abstract"
+    },
+    "17a4cfd3847778f65f9b": {
+      "first_pending_at": 1795393447.8530688,
+      "attempts": 1,
+      "paper": {
+        "title": "ROSS 2026: 15th International Workshop on Runtime and Operating Systems for Supercomputers",
+        "authors": [
+          "B Gerofi",
+          "T Hoefler",
+          "D Da Silva",
+          "BR de Supinski"
+        ],
+        "abstract": "ROSS is a workshop aimed at identifying looming problems and discussing promising research solutions in the area of runtime and operating systems for extreme-scale supercomputer systems. Specifically, ROSS focuses on principles and …",
+        "url": "https://www.computer.org/csdl/pds/api/csdl/proceedings/download-article/2lkuD4eF5W8/pdf",
+        "venue": "",
+        "scholar_profiles": [
+          "DdBvcBEAAAAJ"
+        ],
+        "id": "17a4cfd3847778f65f9b",
+        "urls": [
+          "https://www.computer.org/csdl/pds/api/csdl/proceedings/download-article/2lkuD4eF5W8/pdf"
+        ]
+      },
+      "status": "pending_abstract"
+    },
+    "c7857c03983a69ceb54c": {
+      "first_pending_at": 1795393470.0149994,
+      "attempts": 1,
+      "paper": {
+        "title": "Responsive XR Rehabilitation Applications with Network Latency Mitigation",
+        "authors": [
+          "H Minsky",
+          "YZ Tsai",
+          "B McDonald",
+          "C Garland",
+          "Z Li",
+          "R Graf"
+        ],
+        "abstract": "Multi-player extended reality (XR) can make users in different places feel as if they are interacting in the same shared space, but maintaining the shared experience is challenging: differences in network delay across players can cause their local views …",
+        "url": "https://dl.acm.org/doi/full/10.1145/3830397.3842485",
+        "venue": "",
+        "scholar_profiles": [
+          "swf47vcAAAAJ"
+        ],
+        "id": "c7857c03983a69ceb54c",
+        "urls": [
+          "https://dl.acm.org/doi/full/10.1145/3830397.3842485"
+        ]
+      },
+      "status": "pending_abstract"
+    },
+    "74e435dcf35e7d022de0": {
+      "first_pending_at": 1795393490.1422665,
+      "attempts": 1,
+      "paper": {
+        "title": "Sharing is caring: Attestable and Trusted Cloud Pipelines out of Distrustful Components",
+        "authors": [
+          "A Al Sadi",
+          "S Abdollahi",
+          "A Ghosn",
+          "H Haddadi",
+          "M Kogias"
+        ],
+        "abstract": "The trust model underlying today's Trusted Execution Environments (TEEs) is inadequate for modern confidential workloads. TEEs protect private memory and attest initial code and configuration, but they neither constrain nor attest the shared …",
+        "url": "https://dl.acm.org/doi/pdf/10.1145/3828523.3857024",
+        "venue": "",
+        "scholar_profiles": [
+          "DYzTOKYAAAAJ"
+        ],
+        "id": "74e435dcf35e7d022de0",
+        "urls": [
+          "https://dl.acm.org/doi/pdf/10.1145/3828523.3857024"
+        ]
+      },
+      "status": "pending_abstract"
+    },
+    "090749d91cf6bd2a493a": {
+      "first_pending_at": 1795393518.819845,
+      "attempts": 1,
+      "paper": {
+        "title": "MTIA-RT: Enabling a Native PyTorch Experience on Custom AI ASICs",
+        "authors": [
+          "H Yu",
+          "A Belay",
+          "J Luo",
+          "C Tang",
+          "R Levenstein",
+          "Y Hu"
+        ],
+        "abstract": "The evolution of AI workloads has driven the need for specialized accelerators that provide both computational efficiency and easy-to-use software interfaces. This paper presents the host runtime (MTIA-RT) for Meta's custom AI accelerator (MTIA) …",
+        "url": "https://aisystemcodesign.github.io/papers/MICRO26-MTIA-Runtime.pdf",
+        "venue": "",
+        "scholar_profiles": [
+          "AKQec5wAAAAJ"
+        ],
+        "id": "090749d91cf6bd2a493a",
+        "urls": [
+          "https://aisystemcodesign.github.io/papers/MICRO26-MTIA-Runtime.pdf"
+        ]
+      },
+      "status": "pending_abstract"
+    },
+    "e4f1190382b81368359e": {
+      "first_pending_at": 1795393582.09012,
+      "attempts": 1,
+      "paper": {
+        "title": "MoE-Lego: A Plane-Grained System for Dynamic-Precision MoE Offloading",
+        "authors": [
+          "H Wei",
+          "X Hou",
+          "W Wang",
+          "C Xu",
+          "J Liu",
+          "C Li",
+          "M Guo"
+        ],
+        "abstract": "Multi-precision inference balances serving efficiency and model quality for large MoE LLMs under limited memory. However, changing expert precision at runtime exposes a fundamental tradeoff in existing systems: they either waste GPU memory by storing …",
+        "url": "https://dl.acm.org/doi/full/10.1145/3828523.3857064",
+        "venue": "",
+        "scholar_profiles": [
+          "8R8FO9IAAAAJ"
+        ],
+        "id": "e4f1190382b81368359e",
+        "urls": [
+          "https://dl.acm.org/doi/full/10.1145/3828523.3857064"
+        ]
+      },
+      "status": "pending_abstract"
+    },
+    "50e042b0cd8e0794f97e": {
+      "first_pending_at": 1795393592.2702742,
+      "attempts": 1,
+      "paper": {
+        "title": "STRIDE: Efficient Secure Transformer Inference via Inter-Operator Protocol and Operator Co-Design",
+        "authors": [
+          "Z Li",
+          "Y Zhou",
+          "Z Liu",
+          "Z Xiao",
+          "K Yang",
+          "J Gui",
+          "Y Feng",
+          "Y Lin"
+        ],
+        "abstract": "Secure inference based on homomorphic encryption (HE) and secure multi-party computation (MPC) protects both client inputs and model weights in GPT serving. Existing systems follow two paradigms: hybrid HE–MPC uses a type-driven heuristic …",
+        "url": "https://dl.acm.org/doi/full/10.1145/3828523.3857082",
+        "venue": "",
+        "scholar_profiles": [
+          "8R8FO9IAAAAJ"
+        ],
+        "id": "50e042b0cd8e0794f97e",
+        "urls": [
+          "https://dl.acm.org/doi/full/10.1145/3828523.3857082"
+        ]
+      },
+      "status": "pending_abstract"
+    },
+    "24babfe8ea488474e7f9": {
+      "first_pending_at": 1795393594.5546575,
+      "attempts": 1,
+      "paper": {
+        "title": "Efficient Strict Serializability for Stateful Serverless Workflows via Workflow Reconciliation",
+        "authors": [
+          "S Ao",
+          "Z Li",
+          "C Xu",
+          "Q Chen",
+          "S Quan",
+          "Y Yang",
+          "M Zhu"
+        ],
+        "abstract": "Serverless computing, represented by Function-as-a-Service (FaaS), is increasingly adopted for deploying complex applications via stateful workflows. However, the lack of strong consistency (ie, strict serializability) transaction support hinders its broader …",
+        "url": "https://dl.acm.org/doi/pdf/10.1145/3828523.3857137",
+        "venue": "",
+        "scholar_profiles": [
+          "8R8FO9IAAAAJ"
+        ],
+        "id": "24babfe8ea488474e7f9",
+        "urls": [
+          "https://dl.acm.org/doi/pdf/10.1145/3828523.3857137"
+        ]
+      },
+      "status": "pending_abstract"
+    },
+    "135aa6213135293e83e6": {
+      "first_pending_at": 1795393601.8037724,
+      "attempts": 1,
+      "paper": {
+        "title": "Premature Hardware Binding is the Root of all Evil! Making Serverless Performance-Portable with Lazy Hardware Binding",
+        "authors": [
+          "S Ivanenko",
+          "C Segarra",
+          "R Bruno"
+        ],
+        "abstract": "Modern clouds are characterized by increasing hardware heterogeneity. While exposing hardware complexity to developers enables performance optimizations, it also constrains deployment options and fragments the platform's resource pool …",
+        "url": "https://dl.acm.org/doi/full/10.1145/3828523.3857117",
+        "venue": "",
+        "scholar_profiles": [
+          "aNVwYMAAAAAJ"
+        ],
+        "id": "135aa6213135293e83e6",
+        "urls": [
+          "https://dl.acm.org/doi/full/10.1145/3828523.3857117"
+        ]
+      },
+      "status": "pending_abstract"
+    },
+    "184b77f44c36cea467c0": {
+      "first_pending_at": 1795393606.5331604,
+      "attempts": 1,
+      "paper": {
+        "title": "Faastion: Elastic and Scalable Native Library Isolation for High-Density Serverless Platforms",
+        "authors": [
+          "M Lourenço",
+          "R Kondlapudi",
+          "S Ivanenko",
+          "R Cidra"
+        ],
+        "abstract": "Serverless platforms increasingly co-locate concurrent function invocations to maximize elasticity and density. This co-location is supported by either software or hardware isolation techniques. While software isolation provided by existing …",
+        "url": "https://dl.acm.org/doi/pdf/10.1145/3828523.3857019",
+        "venue": "",
+        "scholar_profiles": [
+          "aNVwYMAAAAAJ"
+        ],
+        "id": "184b77f44c36cea467c0",
+        "urls": [
+          "https://dl.acm.org/doi/pdf/10.1145/3828523.3857019"
+        ]
+      },
+      "status": "pending_abstract"
+    },
+    "8a3bc43c06ae4d8ef348": {
+      "first_pending_at": 1795393673.3439417,
+      "attempts": 1,
+      "paper": {
+        "title": "End-to-End Power Management for a 160 MW AI Datacenter: From Planning to Runtime Optimization",
+        "authors": [
+          "E Ardestani",
+          "L Piga",
+          "J Stojkovic",
+          "P Balaji",
+          "M Ozdal"
+        ],
+        "abstract": "Progress toward artificial general intelligence (AGI) is constrained by compute capacity, which is increasingly limited by power availability. Managing that constraint begins before hardware arrives and continues through deployment and production …",
+        "url": "https://aisystemcodesign.github.io/papers/HPCA27-AI-Cluster-Power.pdf",
+        "venue": "",
+        "scholar_profiles": [
+          "1BcJ5ZAAAAAJ"
+        ],
+        "id": "8a3bc43c06ae4d8ef348",
+        "urls": [
+          "https://aisystemcodesign.github.io/papers/HPCA27-AI-Cluster-Power.pdf"
         ]
       },
       "status": "pending_abstract"
@@ -468,59 +804,124 @@
   },
   "retries": {
     "f15dbe7e28f248bd9449": {
-      "attempts": 2,
-      "last_attempt_at": 1794788343.4818232,
-      "next_retry_at": 1794795543.4818242
+      "attempts": 3,
+      "last_attempt_at": 1795393237.904649,
+      "next_retry_at": 1795407637.9046497
     },
     "bfed0d27fef3d43e1879": {
-      "attempts": 2,
-      "last_attempt_at": 1794788478.8821352,
-      "next_retry_at": 1794795678.8821359
+      "attempts": 3,
+      "last_attempt_at": 1795393261.3632379,
+      "next_retry_at": 1795407661.363238
     },
     "ca1b136a1f9d28e4c80f": {
-      "attempts": 2,
-      "last_attempt_at": 1794788484.8666663,
-      "next_retry_at": 1794795684.8666666
+      "attempts": 3,
+      "last_attempt_at": 1795393282.0710285,
+      "next_retry_at": 1795407682.0710287
     },
     "cca3253ddae344939ccf": {
-      "attempts": 1,
-      "last_attempt_at": 1794788490.3078814,
-      "next_retry_at": 1794792090.3078818
+      "attempts": 2,
+      "last_attempt_at": 1795393307.1507056,
+      "next_retry_at": 1795400507.1507058
     },
     "f3d81e423466653746b5": {
-      "attempts": 1,
-      "last_attempt_at": 1794788511.046525,
-      "next_retry_at": 1794792111.0465252
+      "attempts": 2,
+      "last_attempt_at": 1795393316.3388102,
+      "next_retry_at": 1795400516.3388104
     },
     "854b588be78d8ad2cd75": {
-      "attempts": 1,
-      "last_attempt_at": 1794788516.7098708,
-      "next_retry_at": 1794792116.709871
+      "attempts": 2,
+      "last_attempt_at": 1795393321.5923796,
+      "next_retry_at": 1795400521.5923798
     },
     "c9074fb29b39e3c45c9f": {
-      "attempts": 1,
-      "last_attempt_at": 1794788568.4768713,
-      "next_retry_at": 1794792168.4768715
+      "attempts": 2,
+      "last_attempt_at": 1795393328.2663627,
+      "next_retry_at": 1795400528.266363
     },
     "0c744e396bf77f009797": {
-      "attempts": 1,
-      "last_attempt_at": 1794788637.8466828,
-      "next_retry_at": 1794792237.8466837
+      "attempts": 2,
+      "last_attempt_at": 1795393332.6907294,
+      "next_retry_at": 1795400532.6907296
     },
     "43f4be273423a1da6734": {
-      "attempts": 1,
-      "last_attempt_at": 1794788653.9707189,
-      "next_retry_at": 1794792253.9707193
+      "attempts": 2,
+      "last_attempt_at": 1795393337.7211082,
+      "next_retry_at": 1795400537.7211084
     },
     "16c4601ddc4433a0d69d": {
-      "attempts": 1,
-      "last_attempt_at": 1794788657.4876764,
-      "next_retry_at": 1794792257.4876766
+      "attempts": 2,
+      "last_attempt_at": 1795393342.89257,
+      "next_retry_at": 1795400542.8925703
     },
     "d7a392d5e4c15a3a5344": {
+      "attempts": 2,
+      "last_attempt_at": 1795393348.5620332,
+      "next_retry_at": 1795400548.5620334
+    },
+    "3735d29ac3a99d1b4ec2": {
       "attempts": 1,
-      "last_attempt_at": 1794788680.8120031,
-      "next_retry_at": 1794792280.8120034
+      "last_attempt_at": 1795393365.1889415,
+      "next_retry_at": 1795396965.1889417
+    },
+    "26d6e8bc2e0852d4f4e1": {
+      "attempts": 1,
+      "last_attempt_at": 1795393391.1168044,
+      "next_retry_at": 1795396991.1168046
+    },
+    "ca95edfa40077f56352d": {
+      "attempts": 1,
+      "last_attempt_at": 1795393409.5382545,
+      "next_retry_at": 1795397009.5382552
+    },
+    "17a4cfd3847778f65f9b": {
+      "attempts": 1,
+      "last_attempt_at": 1795393462.0024707,
+      "next_retry_at": 1795397062.0024714
+    },
+    "c7857c03983a69ceb54c": {
+      "attempts": 1,
+      "last_attempt_at": 1795393490.1415567,
+      "next_retry_at": 1795397090.1415572
+    },
+    "74e435dcf35e7d022de0": {
+      "attempts": 1,
+      "last_attempt_at": 1795393514.710369,
+      "next_retry_at": 1795397114.7103696
+    },
+    "090749d91cf6bd2a493a": {
+      "attempts": 1,
+      "last_attempt_at": 1795393533.7808926,
+      "next_retry_at": 1795397133.7808943
+    },
+    "e4f1190382b81368359e": {
+      "attempts": 1,
+      "last_attempt_at": 1795393592.2694082,
+      "next_retry_at": 1795397192.2694085
+    },
+    "50e042b0cd8e0794f97e": {
+      "attempts": 1,
+      "last_attempt_at": 1795393594.5538168,
+      "next_retry_at": 1795397194.553817
+    },
+    "24babfe8ea488474e7f9": {
+      "attempts": 1,
+      "last_attempt_at": 1795393601.8029075,
+      "next_retry_at": 1795397201.8029077
+    },
+    "135aa6213135293e83e6": {
+      "attempts": 1,
+      "last_attempt_at": 1795393606.5321467,
+      "next_retry_at": 1795397206.5321472
+    },
+    "184b77f44c36cea467c0": {
+      "attempts": 1,
+      "last_attempt_at": 1795393610.2453663,
+      "next_retry_at": 1795397210.2453666
+    },
+    "8a3bc43c06ae4d8ef348": {
+      "attempts": 1,
+      "last_attempt_at": 1795393679.9399848,
+      "next_retry_at": 1795397279.939985
     }
   },
   "source_limits": {
@@ -529,25 +930,29 @@
       "failures": 0
     },
     "crossref": {
-      "next_start": 1794788677.002576,
+      "next_start": 1795393678.6061985,
       "failures": 0,
       "cooldown_until": 1791160180.7705195
     },
     "semantic_scholar": {
-      "next_start": 1794788650.4628882,
-      "failures": 1,
-      "cooldown_until": 1794788708.7144735
+      "next_start": 1795393628.3190875,
+      "failures": 2,
+      "cooldown_until": 1795393746.5829144
     },
     "arxiv": {
-      "next_start": 1794788683.4550493,
+      "next_start": 1795393708.5758836,
       "failures": 0,
-      "cooldown_until": 1791160174.5414577
+      "cooldown_until": 1795393367.1503577
     },
     "arxiv_web": {
       "failures": 0
     },
     "google_scholar": {
-      "next_start": 1794788677.7363129,
+      "next_start": 1795393708.0265188,
+      "failures": 0
+    },
+    "google_research": {
+      "next_start": 1795393647.6642718,
       "failures": 0
     }
   }
