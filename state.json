@@ -3,7 +3,7 @@
   "pending": {
     "f15dbe7e28f248bd9449": {
       "first_pending_at": 1794183484.9393022,
-      "attempts": 3,
+      "attempts": 4,
       "paper": {
         "title": "ESA: Improving GPU Utilization with Elastic Isolation for ML Inference Services",
         "authors": [
@@ -27,7 +27,7 @@
     },
     "bfed0d27fef3d43e1879": {
       "first_pending_at": 1794183623.0885398,
-      "attempts": 3,
+      "attempts": 4,
       "paper": {
         "title": "Chameleon+: A Heterogeneous and Disaggregated Accelerator System for Efficient RAG Serving",
         "authors": [
@@ -54,7 +54,7 @@
     },
     "ca1b136a1f9d28e4c80f": {
       "first_pending_at": 1794183686.0555604,
-      "attempts": 3,
+      "attempts": 4,
       "paper": {
         "title": "An AI-native experimental laboratory for autonomous biomolecular operations",
         "authors": [
@@ -81,7 +81,7 @@
     },
     "cca3253ddae344939ccf": {
       "first_pending_at": 1794788484.8671844,
-      "attempts": 2,
+      "attempts": 3,
       "paper": {
         "title": "Erasynth: Improving Quantum Uncomputation with Structural Measurements",
         "authors": [
@@ -108,7 +108,7 @@
     },
     "f3d81e423466653746b5": {
       "first_pending_at": 1794788503.4311988,
-      "attempts": 2,
+      "attempts": 3,
       "paper": {
         "title": "Unipool: Efficient Management of Pre-Provisioned Resources for Container Platforms",
         "authors": [
@@ -133,7 +133,7 @@
     },
     "854b588be78d8ad2cd75": {
       "first_pending_at": 1794788511.0470483,
-      "attempts": 2,
+      "attempts": 3,
       "paper": {
         "title": "LinAC: Exposing Reduction Parallelism in Linear Attention through Affine Composition",
         "authors": [
@@ -159,7 +159,7 @@
     },
     "c9074fb29b39e3c45c9f": {
       "first_pending_at": 1794788565.8311992,
-      "attempts": 2,
+      "attempts": 3,
       "paper": {
         "title": "The 1/W Law: Context Length is the Dominant Energy Lever in LLM Inference Fleets",
         "authors": [
@@ -185,7 +185,7 @@
     },
     "0c744e396bf77f009797": {
       "first_pending_at": 1794788634.0739112,
-      "attempts": 2,
+      "attempts": 3,
       "paper": {
         "title": "Evaluating In-Network Collectives for AI/ML Workloads with ATLAHS",
         "authors": [
@@ -209,7 +209,7 @@
     },
     "43f4be273423a1da6734": {
       "first_pending_at": 1794788651.559771,
-      "attempts": 2,
+      "attempts": 3,
       "paper": {
         "title": "The Kernel Always Knows: Understanding Isolation via Kernel Objects",
         "authors": [
@@ -231,7 +231,7 @@
     },
     "16c4601ddc4433a0d69d": {
       "first_pending_at": 1794788653.9713185,
-      "attempts": 2,
+      "attempts": 3,
       "paper": {
         "title": "On Evaluating Performance of LLM Inference Systems",
         "authors": [
@@ -256,7 +256,7 @@
     },
     "d7a392d5e4c15a3a5344": {
       "first_pending_at": 1794788674.736076,
-      "attempts": 2,
+      "attempts": 3,
       "paper": {
         "title": "QPAR: A Plug-In Parallel Framework for Qubit Routing",
         "authors": [
@@ -282,7 +282,7 @@
     },
     "3735d29ac3a99d1b4ec2": {
       "first_pending_at": 1795393359.902521,
-      "attempts": 1,
+      "attempts": 2,
       "paper": {
         "title": "AC-STRR: Training-Aware Visual Token Reduction for Scalable High-Resolution Medical Vision-Language Models",
         "authors": [
@@ -308,37 +308,9 @@
       },
       "status": "pending_abstract"
     },
-    "26d6e8bc2e0852d4f4e1": {
-      "first_pending_at": 1795393373.722556,
-      "attempts": 1,
-      "paper": {
-        "title": "Kairos: Efficient High-Threshold Asynchronous Distributed Key Generation from Lightweight Cryptography",
-        "authors": [
-          "X Xing",
-          "Y Liu",
-          "Z Li",
-          "J Liu",
-          "Y Yang",
-          "Y Lu",
-          "S Bian",
-          "Z Guan"
-        ],
-        "abstract": "Asynchronous distributed key generation (ADKG) bootstraps threshold cryptosystems by robustly generating threshold public and private key pairs. This primitive is a fundamental building block for distributed algorithms such as random …",
-        "url": "https://dl.acm.org/doi/abs/10.1145/3830454.3832655",
-        "venue": "",
-        "scholar_profiles": [
-          "9vpiYDIAAAAJ"
-        ],
-        "id": "26d6e8bc2e0852d4f4e1",
-        "urls": [
-          "https://dl.acm.org/doi/abs/10.1145/3830454.3832655"
-        ]
-      },
-      "status": "pending_abstract"
-    },
     "ca95edfa40077f56352d": {
       "first_pending_at": 1795393391.1175368,
-      "attempts": 1,
+      "attempts": 2,
       "paper": {
         "title": "Transparent and Unified CPU-GPU Snapshots for LLM Inference Platforms",
         "authors": [
@@ -363,7 +335,7 @@
     },
     "17a4cfd3847778f65f9b": {
       "first_pending_at": 1795393447.8530688,
-      "attempts": 1,
+      "attempts": 2,
       "paper": {
         "title": "ROSS 2026: 15th International Workshop on Runtime and Operating Systems for Supercomputers",
         "authors": [
@@ -387,7 +359,7 @@
     },
     "c7857c03983a69ceb54c": {
       "first_pending_at": 1795393470.0149994,
-      "attempts": 1,
+      "attempts": 2,
       "paper": {
         "title": "Responsive XR Rehabilitation Applications with Network Latency Mitigation",
         "authors": [
@@ -413,7 +385,7 @@
     },
     "74e435dcf35e7d022de0": {
       "first_pending_at": 1795393490.1422665,
-      "attempts": 1,
+      "attempts": 2,
       "paper": {
         "title": "Sharing is caring: Attestable and Trusted Cloud Pipelines out of Distrustful Components",
         "authors": [
@@ -438,7 +410,7 @@
     },
     "090749d91cf6bd2a493a": {
       "first_pending_at": 1795393518.819845,
-      "attempts": 1,
+      "attempts": 2,
       "paper": {
         "title": "MTIA-RT: Enabling a Native PyTorch Experience on Custom AI ASICs",
         "authors": [
@@ -464,7 +436,7 @@
     },
     "e4f1190382b81368359e": {
       "first_pending_at": 1795393582.09012,
-      "attempts": 1,
+      "attempts": 2,
       "paper": {
         "title": "MoE-Lego: A Plane-Grained System for Dynamic-Precision MoE Offloading",
         "authors": [
@@ -491,7 +463,7 @@
     },
     "50e042b0cd8e0794f97e": {
       "first_pending_at": 1795393592.2702742,
-      "attempts": 1,
+      "attempts": 2,
       "paper": {
         "title": "STRIDE: Efficient Secure Transformer Inference via Inter-Operator Protocol and Operator Co-Design",
         "authors": [
@@ -519,7 +491,7 @@
     },
     "24babfe8ea488474e7f9": {
       "first_pending_at": 1795393594.5546575,
-      "attempts": 1,
+      "attempts": 2,
       "paper": {
         "title": "Efficient Strict Serializability for Stateful Serverless Workflows via Workflow Reconciliation",
         "authors": [
@@ -546,7 +518,7 @@
     },
     "135aa6213135293e83e6": {
       "first_pending_at": 1795393601.8037724,
-      "attempts": 1,
+      "attempts": 2,
       "paper": {
         "title": "Premature Hardware Binding is the Root of all Evil! Making Serverless Performance-Portable with Lazy Hardware Binding",
         "authors": [
@@ -569,7 +541,7 @@
     },
     "184b77f44c36cea467c0": {
       "first_pending_at": 1795393606.5331604,
-      "attempts": 1,
+      "attempts": 2,
       "paper": {
         "title": "Faastion: Elastic and Scalable Native Library Isolation for High-Density Serverless Platforms",
         "authors": [
@@ -593,7 +565,7 @@
     },
     "8a3bc43c06ae4d8ef348": {
       "first_pending_at": 1795393673.3439417,
-      "attempts": 1,
+      "attempts": 2,
       "paper": {
         "title": "End-to-End Power Management for a 160 MW AI Datacenter: From Planning to Runtime Optimization",
         "authors": [
@@ -612,6 +584,425 @@
         "id": "8a3bc43c06ae4d8ef348",
         "urls": [
           "https://aisystemcodesign.github.io/papers/HPCA27-AI-Cluster-Power.pdf"
+        ]
+      },
+      "status": "pending_abstract"
+    },
+    "43441b907d5236772cf8": {
+      "first_pending_at": 1795998199.1375508,
+      "attempts": 1,
+      "paper": {
+        "title": "Toward Safely Optimizing eBPF Programs using Transformation Witnesses",
+        "authors": [
+          "X Gao",
+          "A de Cock Buning",
+          "X Zhu",
+          "JQ Chen",
+          "K Kallas"
+        ],
+        "abstract": "The execution speed of eBPF programs is important because they implement many performance-critical functions. But existing eBPF optimizers are limited because they primarily operate on bytecode and make local optimizations, missing non-local …",
+        "url": "https://ratul.org/papers/hotnets2026-evolvebpf.pdf",
+        "venue": "",
+        "scholar_profiles": [
+          "EnCwNycAAAAJ"
+        ],
+        "id": "43441b907d5236772cf8",
+        "urls": [
+          "https://ratul.org/papers/hotnets2026-evolvebpf.pdf"
+        ]
+      },
+      "status": "pending_abstract"
+    },
+    "d3c96106ea7131987afb": {
+      "first_pending_at": 1795998211.980654,
+      "attempts": 1,
+      "paper": {
+        "title": "SFT-then-RL Matches or Outperforms Mixed-Policy Methods for LLM Math Reasoning",
+        "authors": [
+          "A Limozin",
+          "EF Ďurech",
+          "T Hoefler",
+          "I Schlag",
+          "V Pyatkin"
+        ],
+        "abstract": "Recent mixed-policy optimization methods for LLM reasoning that interleave or blend supervised and reinforcement learning signals report improvements over the standard SFT-then-RL pipeline. We show that numerous recently published research …",
+        "url": "https://openreview.net/pdf?id=pWkCETOQnA",
+        "venue": "",
+        "scholar_profiles": [
+          "DdBvcBEAAAAJ"
+        ],
+        "id": "d3c96106ea7131987afb",
+        "urls": [
+          "https://openreview.net/pdf?id=pWkCETOQnA"
+        ]
+      },
+      "status": "pending_abstract"
+    },
+    "37fba2116ec27ac28bde": {
+      "first_pending_at": 1795998214.5669675,
+      "attempts": 1,
+      "paper": {
+        "title": "When, Which, and What to Fork: The Launch-Policy Design Space for LLM Agents",
+        "authors": [
+          "Z Wang",
+          "MM Kassem",
+          "A Barker"
+        ],
+        "abstract": "Agents built on LLMs are becoming a major workload for inferenceserving systems. Because a single attempt often fails, operators run many replicas of the same agent on each task. Each replica, however, is a stateful stream whose context grows over …",
+        "url": "https://zirui-w.com/assets/when-which-and-what-to-fork.pdf",
+        "venue": "",
+        "scholar_profiles": [
+          "cZR9Z_EAAAAJ"
+        ],
+        "id": "37fba2116ec27ac28bde",
+        "urls": [
+          "https://zirui-w.com/assets/when-which-and-what-to-fork.pdf"
+        ]
+      },
+      "status": "pending_abstract"
+    },
+    "0cce07a8abad0d31ac44": {
+      "first_pending_at": 1795998220.1360755,
+      "attempts": 1,
+      "paper": {
+        "title": "Contexture: Runtime Context Eviction for High-Throughput Agent Serving",
+        "authors": [
+          "C Hong",
+          "B Shan",
+          "WS Pang",
+          "C Lu",
+          "X Guo"
+        ],
+        "abstract": "LLM agents such as Hermes, OpenClaw, and Codex repeatedly resend growing execution histories, increasing shared GPU key-value (KV) cache demand in high- bandwidth memory (HBM). We show that shared KV capacity limits agent-serving …",
+        "url": "https://arxiv.org/pdf/2611.26980",
+        "venue": "",
+        "scholar_profiles": [
+          "y2gHEdEAAAAJ",
+          "d4KZI8MAAAAJ"
+        ],
+        "id": "0cce07a8abad0d31ac44",
+        "urls": [
+          "https://arxiv.org/pdf/2611.26980"
+        ]
+      },
+      "status": "pending_model"
+    },
+    "62ca509f7fa51f4ba9ef": {
+      "first_pending_at": 1795998231.3359473,
+      "attempts": 1,
+      "paper": {
+        "title": "系统软件研究的践行者专访“CCF 青年科技奖” 获得者金鑫",
+        "authors": [
+          "李欣悦， 刘譞哲"
+        ],
+        "abstract": "本文对2024 年“CCF 青年科技奖” 获得者, 北京大学研究员金鑫进行访谈. 访谈回顾了金鑫在系统软件领域的学术成长历程, 探讨了他在快速迭代的技术浪潮中, 如何通过“以不变应万变” 的资源管理思路识别科学问题. 金鑫介绍了他在大规模分布式 …",
+        "url": "https://cccf.hrbeu.edu.cn/article/doi/10.11991/cccf.202609015",
+        "venue": "",
+        "scholar_profiles": [
+          "eOhSVi8AAAAJ"
+        ],
+        "id": "62ca509f7fa51f4ba9ef",
+        "urls": [
+          "https://cccf.hrbeu.edu.cn/article/doi/10.11991/cccf.202609015"
+        ]
+      },
+      "status": "pending_abstract"
+    },
+    "2660cabe3961143d5322": {
+      "first_pending_at": 1795998236.8098147,
+      "attempts": 1,
+      "paper": {
+        "title": "Understanding Contention in GPU Scale-Up Domains",
+        "authors": [
+          "WX Zheng",
+          "Z Zhao",
+          "Z Mao",
+          "A Stan",
+          "H Shen",
+          "C Raiciu"
+        ],
+        "abstract": "This paper identifies an emerging bottleneck in AI systems: network contention within the GPU scale-up domain. We show that as scale-up domains grow, network traffic increasingly competes for NVLink bandwidth and shared memory-system resources …",
+        "url": "https://rishabh246.github.io/files/contention-hotnets26.pdf",
+        "venue": "",
+        "scholar_profiles": [
+          "vN-is70AAAAJ"
+        ],
+        "id": "2660cabe3961143d5322",
+        "urls": [
+          "https://rishabh246.github.io/files/contention-hotnets26.pdf"
+        ]
+      },
+      "status": "pending_abstract"
+    },
+    "959ce06536db40b402e1": {
+      "first_pending_at": 1795998240.3621252,
+      "attempts": 1,
+      "paper": {
+        "title": "Scale-up networking research: the next frontier",
+        "authors": [
+          "A Stan",
+          "A Pantucu",
+          "WX Zheng",
+          "Z ChenD",
+          "Z Mao",
+          "R Iyer"
+        ],
+        "abstract": "Scale-up networks are typically single-tier multi-plane networks connecting GPUs in the same node (eg NVL 72). Despite being central to scaling AI applications, they are both understudied and poorly understood. We take a first look at proposed standards …",
+        "url": "https://rishabh246.github.io/files/scaleup-hotnets26.pdf",
+        "venue": "",
+        "scholar_profiles": [
+          "vN-is70AAAAJ"
+        ],
+        "id": "959ce06536db40b402e1",
+        "urls": [
+          "https://rishabh246.github.io/files/scaleup-hotnets26.pdf"
+        ]
+      },
+      "status": "pending_abstract"
+    },
+    "f2830f619ac615687095": {
+      "first_pending_at": 1795998243.0621865,
+      "attempts": 1,
+      "paper": {
+        "title": "Inductive Deductive Synthesis: Co-Evolving Code-and-Proof Generation",
+        "authors": [
+          "S Agarwal",
+          "A Krentsel",
+          "S Liu",
+          "M Cemri",
+          "A Cheng"
+        ],
+        "abstract": "AI agents increasingly excel at generating, testing, and refining code. However, they fall short on tasks requiring formal guarantees of full coverage that testing alone cannot provide. Distributed systems are a prime example: properties such as …",
+        "url": "https://openreview.net/pdf?id=HEOp0gH5zd",
+        "venue": "",
+        "scholar_profiles": [
+          "vN-is70AAAAJ",
+          "I1EvjZsAAAAJ"
+        ],
+        "id": "f2830f619ac615687095",
+        "urls": [
+          "https://openreview.net/pdf?id=HEOp0gH5zd"
+        ]
+      },
+      "status": "pending_abstract"
+    },
+    "58535a2759284047fa6d": {
+      "first_pending_at": 1795998263.30457,
+      "attempts": 1,
+      "paper": {
+        "title": "AIRA-Compose: Agentic Discovery of Neural Architectures",
+        "authors": [
+          "A Pepe",
+          "CY Lin",
+          "D Magka",
+          "B Acun",
+          "YN Wu"
+        ],
+        "abstract": "We introduce AIRA-Compose—a framework that enables AI research agents to autonomously explore and discover novel neural architectures. AIRA-Compose leverages the previously-proposed Composer abstraction to define a combinatorial …",
+        "url": "https://openreview.net/pdf?id=SnDDQz5O4F",
+        "venue": "",
+        "scholar_profiles": [
+          "S1szbyAAAAAJ"
+        ],
+        "id": "58535a2759284047fa6d",
+        "urls": [
+          "https://openreview.net/pdf?id=SnDDQz5O4F"
+        ]
+      },
+      "status": "pending_abstract"
+    },
+    "151b72d80330a472f0df": {
+      "first_pending_at": 1795998265.9019408,
+      "attempts": 1,
+      "paper": {
+        "title": "Monarca: Scalable Probabilistic Verification via Duplicate-Aware Failure Pruning",
+        "authors": [
+          "S Ahangary",
+          "H Bos",
+          "K Gleissenthall",
+          "A Slowinska"
+        ],
+        "abstract": "Probabilistic network verification estimates the likelihood that a property holds under stochastic link and node failures, enabling operators to quantify risk rather than merely detect it. Existing tools such as Butterfly verify congestion-freedom by …",
+        "url": "https://opendl.ifip-tc6.org/db/conf/cnsm/cnsm2026/1571306013.pdf",
+        "venue": "",
+        "scholar_profiles": [
+          "KHMut54AAAAJ"
+        ],
+        "id": "151b72d80330a472f0df",
+        "urls": [
+          "https://opendl.ifip-tc6.org/db/conf/cnsm/cnsm2026/1571306013.pdf"
+        ]
+      },
+      "status": "pending_abstract"
+    },
+    "aceaa189206f7290eb80": {
+      "first_pending_at": 1795998274.6989937,
+      "attempts": 1,
+      "paper": {
+        "title": "SQLGovernor: An LLM-Powered Framework for SQL Lifecycle Governance",
+        "authors": [
+          "J Jiang",
+          "S Shen",
+          "H Xie",
+          "Z Wang",
+          "D Xie",
+          "C Li",
+          "Y Li"
+        ],
+        "abstract": "Developing correct and e cient SQL remains di cult for domain experts who understand business semantics but lack database expertise: queries composed from natural-language intent or iterative re nement often su er from syntax errors, semantic …",
+        "url": "https://www.vldb.org/pvldb/vol20/p424-xie.pdf",
+        "venue": "",
+        "scholar_profiles": [
+          "IJAU8KoAAAAJ"
+        ],
+        "id": "aceaa189206f7290eb80",
+        "urls": [
+          "https://www.vldb.org/pvldb/vol20/p424-xie.pdf"
+        ]
+      },
+      "status": "pending_abstract"
+    },
+    "926f1f8e7cfa759f4107": {
+      "first_pending_at": 1795998314.9429321,
+      "attempts": 1,
+      "paper": {
+        "title": "Enabling Efficient GPU-Based Temporal Graph Analytics without Decompression",
+        "authors": [
+          "Y Cui",
+          "F Zhang",
+          "Z Chen",
+          "J Zhai",
+          "X Du"
+        ],
+        "abstract": "Temporal graphs are widely used to model time-evolving interactions, but their scale makes both storage and analytics challenging, especially on memory-constrained accelerators. Although recent compression techniques substantially reduce the …",
+        "url": "https://journal.hep.com.cn/fcs/EN/10.1007/s11704-026-61545-2",
+        "venue": "",
+        "scholar_profiles": [
+          "_mBdZBMAAAAJ"
+        ],
+        "id": "926f1f8e7cfa759f4107",
+        "urls": [
+          "https://journal.hep.com.cn/fcs/EN/10.1007/s11704-026-61545-2"
+        ]
+      },
+      "status": "pending_abstract"
+    },
+    "7913276eed42cd65411e": {
+      "first_pending_at": 1795998345.579888,
+      "attempts": 1,
+      "paper": {
+        "title": "Descriptor-based hardware prefetcher",
+        "authors": [
+          "O Kayiran",
+          "GH Loh",
+          "R Jain",
+          "M Ahmad"
+        ],
+        "abstract": "A processor prefetches data based on access-pattern descriptors that delineate the expected storage patterns for data stored at a memory. An executing program, such as a machine learning model, generates the access-pattern descriptors to indicate …",
+        "url": "https://patents.google.com/patent/US20260299948A1/en",
+        "venue": "",
+        "scholar_profiles": [
+          "e_D2XsUAAAAJ"
+        ],
+        "id": "7913276eed42cd65411e",
+        "urls": [
+          "https://patents.google.com/patent/US20260299948A1/en"
+        ]
+      },
+      "status": "pending_abstract"
+    },
+    "645ff770bdcf1d1d4c66": {
+      "first_pending_at": 1795998353.357575,
+      "attempts": 1,
+      "paper": {
+        "title": "Semiconductor Device With An Embedded Active Device",
+        "authors": [
+          "GH Loh",
+          "R Agarwal",
+          "R Swaminathan",
+          "BP Wilkerson"
+        ],
+        "abstract": "A semiconductor device includes one or more active devices disposed between a processor die and a package substrate. The semiconductor device includes a first layer with a processor die, a second layer with one or more active devices, and a …",
+        "url": "https://patents.google.com/patent/US20260283025A1/en",
+        "venue": "",
+        "scholar_profiles": [
+          "e_D2XsUAAAAJ"
+        ],
+        "id": "645ff770bdcf1d1d4c66",
+        "urls": [
+          "https://patents.google.com/patent/US20260283025A1/en"
+        ]
+      },
+      "status": "pending_abstract"
+    },
+    "6e91c605e2d12bcfbe5f": {
+      "first_pending_at": 1795998365.2265697,
+      "attempts": 1,
+      "paper": {
+        "title": "MobTA: Bus-Conditioned Zero-Shot Trajectory Generation via Task Arithmetic",
+        "authors": [
+          "S Liu",
+          "N Cao",
+          "Y Jiang",
+          "G Cong"
+        ],
+        "abstract": "Mobility trajectory data provide essential support for smart city applications. However, such data are often difficult to obtain. Meanwhile, most existing trajectory generation methods implicitly assume that at least a subset of real mobility data from target city is …",
+        "url": "https://openreview.net/pdf?id=0sQtMoEkEW",
+        "venue": "",
+        "scholar_profiles": [
+          "WFFamJkAAAAJ"
+        ],
+        "id": "6e91c605e2d12bcfbe5f",
+        "urls": [
+          "https://openreview.net/pdf?id=0sQtMoEkEW"
+        ]
+      },
+      "status": "pending_abstract"
+    },
+    "7a4b8c1111860a0983fd": {
+      "first_pending_at": 1795998367.258967,
+      "attempts": 1,
+      "paper": {
+        "title": "Efficient Agentic GPU Kernel Optimization with a Compact Domain-Specific Language and Speed-of-Light Guidance",
+        "authors": [
+          "SKS Hari",
+          "V Balaji",
+          "S Damani",
+          "Q Huang",
+          "C Kozyrakis"
+        ],
+        "abstract": "LLM agents can optimize GPU kernels, but each candidate requires generation, compilation, correctness testing, and profiling. Our objective is to reduce the number of expensive attempts needed to find a correct, fast kernel. We study two …",
+        "url": "https://bvignesh.github.io/files/uCUTLASS_SOL_Guidance_NeurIPS_2026_Camera_Ready.pdf",
+        "venue": "",
+        "scholar_profiles": [
+          "G2EJz5kAAAAJ"
+        ],
+        "id": "7a4b8c1111860a0983fd",
+        "urls": [
+          "https://bvignesh.github.io/files/uCUTLASS_SOL_Guidance_NeurIPS_2026_Camera_Ready.pdf"
+        ]
+      },
+      "status": "pending_abstract"
+    },
+    "34feb91e67a60285ae10": {
+      "first_pending_at": 1795998379.663079,
+      "attempts": 1,
+      "paper": {
+        "title": "Method, apparatus, device and storage medium for generating media content",
+        "authors": [
+          "X Xia",
+          "Y Tian",
+          "B Cui"
+        ],
+        "abstract": "According to embodiments of the disclosure, a method, an apparatus, a device, and a storage medium for generating media content are provided. The method includes: receiving a media generation request associated with a diffusion model; and …",
+        "url": "https://patents.google.com/patent/US20260289750A1/en",
+        "venue": "",
+        "scholar_profiles": [
+          "IJAU8KoAAAAJ"
+        ],
+        "id": "34feb91e67a60285ae10",
+        "urls": [
+          "https://patents.google.com/patent/US20260289750A1/en"
         ]
       },
       "status": "pending_abstract"
@@ -804,143 +1195,218 @@
   },
   "retries": {
     "f15dbe7e28f248bd9449": {
-      "attempts": 3,
-      "last_attempt_at": 1795393237.904649,
-      "next_retry_at": 1795407637.9046497
+      "attempts": 4,
+      "last_attempt_at": 1795997848.9957123,
+      "next_retry_at": 1796026648.9957125
     },
     "bfed0d27fef3d43e1879": {
-      "attempts": 3,
-      "last_attempt_at": 1795393261.3632379,
-      "next_retry_at": 1795407661.363238
+      "attempts": 4,
+      "last_attempt_at": 1795997854.360994,
+      "next_retry_at": 1796026654.3609943
     },
     "ca1b136a1f9d28e4c80f": {
-      "attempts": 3,
-      "last_attempt_at": 1795393282.0710285,
-      "next_retry_at": 1795407682.0710287
+      "attempts": 4,
+      "last_attempt_at": 1795997860.6353958,
+      "next_retry_at": 1796026660.635396
     },
     "cca3253ddae344939ccf": {
-      "attempts": 2,
-      "last_attempt_at": 1795393307.1507056,
-      "next_retry_at": 1795400507.1507058
+      "attempts": 3,
+      "last_attempt_at": 1795997866.3629766,
+      "next_retry_at": 1796012266.362977
     },
     "f3d81e423466653746b5": {
-      "attempts": 2,
-      "last_attempt_at": 1795393316.3388102,
-      "next_retry_at": 1795400516.3388104
+      "attempts": 3,
+      "last_attempt_at": 1795997873.1230907,
+      "next_retry_at": 1796012273.123091
     },
     "854b588be78d8ad2cd75": {
-      "attempts": 2,
-      "last_attempt_at": 1795393321.5923796,
-      "next_retry_at": 1795400521.5923798
+      "attempts": 3,
+      "last_attempt_at": 1795997879.2333887,
+      "next_retry_at": 1796012279.233389
     },
     "c9074fb29b39e3c45c9f": {
-      "attempts": 2,
-      "last_attempt_at": 1795393328.2663627,
-      "next_retry_at": 1795400528.266363
+      "attempts": 3,
+      "last_attempt_at": 1795997881.810623,
+      "next_retry_at": 1796012281.8106232
     },
     "0c744e396bf77f009797": {
-      "attempts": 2,
-      "last_attempt_at": 1795393332.6907294,
-      "next_retry_at": 1795400532.6907296
+      "attempts": 3,
+      "last_attempt_at": 1795997885.3615918,
+      "next_retry_at": 1796012285.361592
     },
     "43f4be273423a1da6734": {
-      "attempts": 2,
-      "last_attempt_at": 1795393337.7211082,
-      "next_retry_at": 1795400537.7211084
+      "attempts": 3,
+      "last_attempt_at": 1795997890.751716,
+      "next_retry_at": 1796012290.7517161
     },
     "16c4601ddc4433a0d69d": {
-      "attempts": 2,
-      "last_attempt_at": 1795393342.89257,
-      "next_retry_at": 1795400542.8925703
+      "attempts": 3,
+      "last_attempt_at": 1795997897.1832983,
+      "next_retry_at": 1796012297.1832986
     },
     "d7a392d5e4c15a3a5344": {
-      "attempts": 2,
-      "last_attempt_at": 1795393348.5620332,
-      "next_retry_at": 1795400548.5620334
+      "attempts": 3,
+      "last_attempt_at": 1795997900.303335,
+      "next_retry_at": 1796012300.3033354
     },
     "3735d29ac3a99d1b4ec2": {
-      "attempts": 1,
-      "last_attempt_at": 1795393365.1889415,
-      "next_retry_at": 1795396965.1889417
-    },
-    "26d6e8bc2e0852d4f4e1": {
-      "attempts": 1,
-      "last_attempt_at": 1795393391.1168044,
-      "next_retry_at": 1795396991.1168046
+      "attempts": 2,
+      "last_attempt_at": 1795997906.4705827,
+      "next_retry_at": 1796005106.470583
     },
     "ca95edfa40077f56352d": {
-      "attempts": 1,
-      "last_attempt_at": 1795393409.5382545,
-      "next_retry_at": 1795397009.5382552
+      "attempts": 2,
+      "last_attempt_at": 1795998097.0950577,
+      "next_retry_at": 1796005297.0950582
     },
     "17a4cfd3847778f65f9b": {
-      "attempts": 1,
-      "last_attempt_at": 1795393462.0024707,
-      "next_retry_at": 1795397062.0024714
+      "attempts": 2,
+      "last_attempt_at": 1795998100.205656,
+      "next_retry_at": 1796005300.2056565
     },
     "c7857c03983a69ceb54c": {
-      "attempts": 1,
-      "last_attempt_at": 1795393490.1415567,
-      "next_retry_at": 1795397090.1415572
+      "attempts": 2,
+      "last_attempt_at": 1795998106.0481365,
+      "next_retry_at": 1796005306.0481367
     },
     "74e435dcf35e7d022de0": {
-      "attempts": 1,
-      "last_attempt_at": 1795393514.710369,
-      "next_retry_at": 1795397114.7103696
+      "attempts": 2,
+      "last_attempt_at": 1795998112.066475,
+      "next_retry_at": 1796005312.0664756
     },
     "090749d91cf6bd2a493a": {
-      "attempts": 1,
-      "last_attempt_at": 1795393533.7808926,
-      "next_retry_at": 1795397133.7808943
+      "attempts": 2,
+      "last_attempt_at": 1795998117.770865,
+      "next_retry_at": 1796005317.7708652
     },
     "e4f1190382b81368359e": {
-      "attempts": 1,
-      "last_attempt_at": 1795393592.2694082,
-      "next_retry_at": 1795397192.2694085
+      "attempts": 2,
+      "last_attempt_at": 1795998120.755087,
+      "next_retry_at": 1796005320.7550871
     },
     "50e042b0cd8e0794f97e": {
-      "attempts": 1,
-      "last_attempt_at": 1795393594.5538168,
-      "next_retry_at": 1795397194.553817
+      "attempts": 2,
+      "last_attempt_at": 1795998123.887212,
+      "next_retry_at": 1796005323.8872123
     },
     "24babfe8ea488474e7f9": {
-      "attempts": 1,
-      "last_attempt_at": 1795393601.8029075,
-      "next_retry_at": 1795397201.8029077
+      "attempts": 2,
+      "last_attempt_at": 1795998126.9653,
+      "next_retry_at": 1796005326.9653003
     },
     "135aa6213135293e83e6": {
-      "attempts": 1,
-      "last_attempt_at": 1795393606.5321467,
-      "next_retry_at": 1795397206.5321472
+      "attempts": 2,
+      "last_attempt_at": 1795998130.0700483,
+      "next_retry_at": 1796005330.0700486
     },
     "184b77f44c36cea467c0": {
-      "attempts": 1,
-      "last_attempt_at": 1795393610.2453663,
-      "next_retry_at": 1795397210.2453666
+      "attempts": 2,
+      "last_attempt_at": 1795998133.1431243,
+      "next_retry_at": 1796005333.1431246
     },
     "8a3bc43c06ae4d8ef348": {
+      "attempts": 2,
+      "last_attempt_at": 1795998139.4520605,
+      "next_retry_at": 1796005339.4520607
+    },
+    "43441b907d5236772cf8": {
       "attempts": 1,
-      "last_attempt_at": 1795393679.9399848,
-      "next_retry_at": 1795397279.939985
+      "last_attempt_at": 1795998205.6638916,
+      "next_retry_at": 1796001805.6638918
+    },
+    "d3c96106ea7131987afb": {
+      "attempts": 1,
+      "last_attempt_at": 1795998214.5660071,
+      "next_retry_at": 1796001814.5660074
+    },
+    "37fba2116ec27ac28bde": {
+      "attempts": 1,
+      "last_attempt_at": 1795998220.1350682,
+      "next_retry_at": 1796001820.1350684
+    },
+    "62ca509f7fa51f4ba9ef": {
+      "attempts": 1,
+      "last_attempt_at": 1795998236.8087897,
+      "next_retry_at": 1796001836.8087902
+    },
+    "2660cabe3961143d5322": {
+      "attempts": 1,
+      "last_attempt_at": 1795998240.361128,
+      "next_retry_at": 1796001840.3611283
+    },
+    "959ce06536db40b402e1": {
+      "attempts": 1,
+      "last_attempt_at": 1795998243.0611336,
+      "next_retry_at": 1796001843.0611339
+    },
+    "f2830f619ac615687095": {
+      "attempts": 1,
+      "last_attempt_at": 1795998246.1329584,
+      "next_retry_at": 1796001846.1329587
+    },
+    "58535a2759284047fa6d": {
+      "attempts": 1,
+      "last_attempt_at": 1795998265.9008799,
+      "next_retry_at": 1796001865.90088
+    },
+    "151b72d80330a472f0df": {
+      "attempts": 1,
+      "last_attempt_at": 1795998268.9797196,
+      "next_retry_at": 1796001868.9797199
+    },
+    "aceaa189206f7290eb80": {
+      "attempts": 1,
+      "last_attempt_at": 1795998276.3408053,
+      "next_retry_at": 1796001876.3408055
+    },
+    "926f1f8e7cfa759f4107": {
+      "attempts": 1,
+      "last_attempt_at": 1795998318.948575,
+      "next_retry_at": 1796001918.9485753
+    },
+    "7913276eed42cd65411e": {
+      "attempts": 1,
+      "last_attempt_at": 1795998353.356315,
+      "next_retry_at": 1796001953.3563154
+    },
+    "645ff770bdcf1d1d4c66": {
+      "attempts": 1,
+      "last_attempt_at": 1795998357.5874815,
+      "next_retry_at": 1796001957.5874825
+    },
+    "6e91c605e2d12bcfbe5f": {
+      "attempts": 1,
+      "last_attempt_at": 1795998367.2577999,
+      "next_retry_at": 1796001967.2578
+    },
+    "7a4b8c1111860a0983fd": {
+      "attempts": 1,
+      "last_attempt_at": 1795998372.8993618,
+      "next_retry_at": 1796001972.899362
+    },
+    "34feb91e67a60285ae10": {
+      "attempts": 1,
+      "last_attempt_at": 1795998382.1714168,
+      "next_retry_at": 1796001982.171417
     }
   },
   "source_limits": {
     "ieee": {
-      "next_start": 1794788548.3135593,
+      "next_start": 1795998289.151406,
       "failures": 0
     },
     "crossref": {
-      "next_start": 1795393678.6061985,
+      "next_start": 1795998381.9300249,
       "failures": 0,
       "cooldown_until": 1791160180.7705195
     },
     "semantic_scholar": {
-      "next_start": 1795393628.3190875,
-      "failures": 2,
-      "cooldown_until": 1795393746.5829144
+      "next_start": 1795998368.2602086,
+      "failures": 1,
+      "cooldown_until": 1795998426.8543067
     },
     "arxiv": {
-      "next_start": 1795393708.5758836,
+      "next_start": 1795998384.8811011,
       "failures": 0,
       "cooldown_until": 1795393367.1503577
     },
@@ -948,7 +1414,7 @@
       "failures": 0
     },
     "google_scholar": {
-      "next_start": 1795393708.0265188,
+      "next_start": 1795998382.6633677,
       "failures": 0
     },
     "google_research": {
