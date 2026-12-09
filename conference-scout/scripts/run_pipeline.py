@@ -105,6 +105,17 @@ def step_classify(config):
 
     from classify_papers import run_classification
 
+    database = None
+    if os.getenv("DATABASE_URL", "").strip():
+        from database import PaperDatabase
+        database = PaperDatabase()
+        database.initialize()
+    else:
+        logger.warning(
+            "DATABASE_URL is not set: classification will use the legacy "
+            "JSON checkpoint only; PostgreSQL classification deduplication is disabled"
+        )
+
     run_classification(
         config=config,
         enriched_file=ENRICHED_FILE,
@@ -112,6 +123,7 @@ def step_classify(config):
         unenriched_file=UNENRICHED_FILE,
         output_file=CLASSIFIED_FILE,
         minimal_output=True,
+        database=database,
     )
 
     logger.info("Step 3 complete.\n")

@@ -117,6 +117,8 @@ def classify_all_papers(
     minimal_output: bool = True,
     checkpoint_file: str | None = None,
     failed_file: str | None = None,
+    database=None,
+    classification_retry_after_days: int = 7,
 ) -> list:
     """Classify papers, checkpoint successes, and continue past individual failures."""
     completed = {}
@@ -134,13 +136,54 @@ def classify_all_papers(
         except (OSError, json.JSONDecodeError) as exc:
             logger.warning("Ignoring unreadable checkpoint %s: %s", checkpoint_file, exc)
 
+    # PostgreSQL is the source of truth when configured. Only pending papers
+    # (and failed papers whose retry cooldown elapsed) are sent to Gemini.
+    pending_keys = None
+    saved_classifications = {}
+    if database is not None:
+        keys = [str(p.get("key")) for p in papers if p.get("key")]
+        pending_keys = database.get_pending_classification_keys(
+            keys, retry_after_days=classification_retry_after_days
+        )
+        saved_classifications = database.get_classifications(keys)
+        logger.info(
+            "PostgreSQL: %d/%d candidate papers need classification; "
+            "completed or not-yet-retryable papers will be skipped",
+            len(pending_keys), len(set(keys)),
+        )
+
     total = len(papers)
 
     for i, paper in enumerate(papers):
         identity = _paper_identity(paper)
-        if identity in completed:
-            logger.info("[%d/%d] Already classified; skipping: %s",
+        dblp_key = str(paper.get("key") or "")
+        if pending_keys is not None and dblp_key not in pending_keys:
+            # A checkpoint may contain the result from a previous run. Keep it
+            # in the output, but do not call Gemini again.
+            if identity in completed:
+                result = completed[identity]
+                categories = result.get("category", [])
+                if dblp_key and categories:
+                    database.mark_classification_completed(dblp_key, categories)
+            elif dblp_key in saved_classifications:
+                authors = paper.get("authors", [])
+                completed[identity] = {
+                    "paper_title": paper.get("title", ""),
+                    "authors": ", ".join(authors) if isinstance(authors, list) else str(authors),
+                    "conference": paper.get("venue", ""),
+                    "url": paper.get("ee", ""),
+                    "category": saved_classifications[dblp_key],
+                }
+            logger.info("[%d/%d] PostgreSQL says classification is already complete/not due; skipping: %s",
                         i + 1, total, paper.get("title", "")[:60])
+            continue
+        if identity in completed:
+            logger.info("[%d/%d] Already classified in checkpoint; skipping: %s",
+                        i + 1, total, paper.get("title", "")[:60])
+            if database is not None and dblp_key:
+                database.mark_classification_completed(
+                    dblp_key, completed[identity].get("category", [])
+                )
             continue
 
         title = paper.get("title", "")
@@ -151,11 +194,14 @@ def classify_all_papers(
             categories = classifier.classify(title, abstract)
         except Exception as exc:
             logger.exception("Classification failed for %r; will record for retry", title)
+            error_text = f"{type(exc).__name__}: {exc}"
             failed.append({
                 "identity": identity,
                 "paper": paper,
-                "error": f"{type(exc).__name__}: {exc}",
+                "error": error_text,
             })
+            if database is not None and dblp_key:
+                database.mark_classification_failed(dblp_key, error_text)
             if failed_file:
                 _write_json(failed_file, failed)
             continue
@@ -182,6 +228,8 @@ def classify_all_papers(
                     result[field] = paper[field]
 
         completed[identity] = result
+        if database is not None and dblp_key:
+            database.mark_classification_completed(dblp_key, categories)
         logger.info("  → %s", categories)
 
         # Save after each successful paper; reruns can resume without repeating it.
@@ -214,7 +262,8 @@ def run_classification(config: AppConfig,
                        agent_enriched_file: str,
                        unenriched_file: str,
                        output_file: str,
-                       minimal_output: bool = True) -> None:
+                       minimal_output: bool = True,
+                       database=None) -> None:
     """
     Run the classification pipeline.
 
@@ -286,6 +335,7 @@ def run_classification(config: AppConfig,
         minimal_output,
         checkpoint_file=checkpoint_file,
         failed_file=failed_file,
+        database=database,
     )
 
     # Write the final output atomically.

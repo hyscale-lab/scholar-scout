@@ -216,24 +216,44 @@ def fetch_local_dblp_papers(
     dataset_path: str,
     conferences_config: ConferencesConfig,
 ) -> List[Dict]:
-    """Extract recent configured conference papers from a local DBLP XML dump.
+    """Extract recently modified papers from configured conferences.
 
-    The dump is read twice with iterparse so its full decompressed contents are
-    never loaded into memory. Selection follows the same proceedings mdate,
-    year, and max_volumes rules as fetch_conference_volumes().
+    The DBLP dump is scanned twice with ``iterparse`` so the decompressed XML
+    is never loaded entirely into memory:
+      1. Identify all proceedings records belonging to configured conferences.
+      2. Extract linked ``inproceedings`` records whose own ``mdate`` falls
+         within ``volume_date_filter_days``.
+
+    Proceedings-level mdate is deliberately not used as the discovery filter:
+    a paper can be added to an older proceedings volume without the parent
+    proceedings record receiving a new mdate.
     """
     today = datetime.now(timezone.utc).date()
-    threshold = today - timedelta(days=conferences_config.volume_date_filter_days)
-    current_year = today.year
+    lookback_days = conferences_config.volume_date_filter_days
+    threshold = today - timedelta(days=lookback_days)
 
     conference_slugs = {
         extract_venue_from_index_url(url).lower(): extract_venue_from_index_url(url)
         for url in conferences_config.urls
     }
-    selected_volumes = {}
+    conference_slugs = {slug: venue for slug, venue in conference_slugs.items() if slug}
+    selected_volumes: Dict[str, str] = {}
+    volume_to_venue: Dict[str, str] = {}
 
-    logger.info("Reading DBLP proceedings from local dataset: %s", dataset_path)
-    # Pass 1: identify the configured, recent proceedings volumes.
+    if not conference_slugs:
+        logger.warning("No valid conference slugs found in configuration")
+        return []
+
+    logger.info("Reading configured DBLP proceedings from local dataset: %s", dataset_path)
+    logger.info(
+        "Proceedings are selected regardless of their mdate; individual papers "
+        "must have mdate >= %s (%d-day lookback)",
+        threshold.isoformat(), lookback_days,
+    )
+
+    # Pass 1: collect every proceedings key for the configured conference slugs.
+    # Do not apply a proceedings mdate, year, or max_volumes cutoff here: doing
+    # so could hide a newly indexed paper in an older proceedings volume.
     with gzip.open(dataset_path, "rb") as stream:
         for _, elem in ET.iterparse(
             stream,
@@ -248,65 +268,41 @@ def fetch_local_dblp_papers(
                 parts = key.split("/")
                 slug = parts[1].lower() if len(parts) >= 3 and parts[0] == "conf" else ""
                 if slug in conference_slugs:
-                    url_elem = elem.find("url")
-                    year_elem = elem.find("year")
                     booktitle_elem = elem.find("booktitle")
-                    mdate = elem.get("mdate", "")
-                    year_text = year_elem.text if year_elem is not None else ""
-                    year = int(year_text) if year_text and year_text.isdigit() else 0
-                    booktitle = booktitle_elem.text if booktitle_elem is not None and booktitle_elem.text else ""
+                    booktitle = (
+                        booktitle_elem.text.strip()
+                        if booktitle_elem is not None and booktitle_elem.text
+                        else ""
+                    )
+                    selected_volumes[key] = slug
+                    volume_to_venue[key] = normalize_venue(booktitle) or conference_slugs[slug]
 
-                    try:
-                        volume_date = datetime.strptime(mdate, "%Y-%m-%d").date()
-                    except ValueError:
-                        volume_date = None
-
-                    if (
-                        url_elem is not None
-                        and url_elem.text
-                        and volume_date is not None
-                        and volume_date >= threshold
-                        and year >= current_year - 1
-                    ):
-                        selected_volumes.setdefault(slug, {})[key] = {
-                            "year": year,
-                            "booktitle": booktitle,
-                            "mdate": mdate,
-                        }
-            # Clear only complete top-level DBLP records. Clearing nested
-            # elements here would erase their text before the parent is parsed.
-            if elem.tag in {"article", "inproceedings", "proceedings", "book", "incollection", "phdthesis", "mastersthesis", "www", "data", "person"}:
+            # Clear only complete top-level records, after inspecting them.
+            if elem.tag in {
+                "article", "inproceedings", "proceedings", "book", "incollection",
+                "phdthesis", "mastersthesis", "www", "data", "person",
+            }:
                 elem.clear()
 
-    # Apply the same per-conference volume limit as the online pipeline.
-    selected_keys = set()
-    volume_to_venue = {}
-    for slug, volumes_by_key in selected_volumes.items():
-        ordered = sorted(
-            volumes_by_key.items(),
-            key=lambda item: item[1]["year"],
-            reverse=True,
-        )[:conferences_config.max_volumes]
-        for key, volume in ordered:
-            selected_keys.add(key)
-            volume_to_venue[key] = normalize_venue(volume["booktitle"]) or conference_slugs[slug]
-            logger.info(
-                "  Local volume selected: %s %s (mdate: %s)",
-                volume["booktitle"], volume["year"], volume["mdate"],
-            )
-
-    if not selected_keys:
+    if not selected_volumes:
         logger.warning(
-            "No DBLP proceedings matched the configured conference/date filters. "
-            "The existing volume_date_filter_days=%s and current/previous-year filter "
-            "may exclude all volumes; no papers will be extracted.",
-            conferences_config.volume_date_filter_days,
+            "No proceedings matched the configured conference slugs: %s",
+            ", ".join(conference_slugs),
         )
         return []
 
-    logger.info("Selected %d local DBLP volumes; scanning papers", len(selected_keys))
-    papers = []
-    # Pass 2: collect papers whose crossref points at one of the selected volumes.
+    logger.info(
+        "Found %d proceedings volumes across %d configured conferences; scanning individual papers",
+        len(selected_volumes), len(conference_slugs),
+    )
+
+    # Pass 2: extract only papers linked to the selected proceedings and whose
+    # individual record mdate is within the configured lookback window.
+    papers: List[Dict] = []
+    matched_papers = 0
+    skipped_old_papers = 0
+    missing_mdate = 0
+
     with gzip.open(dataset_path, "rb") as stream:
         for _, elem in ET.iterparse(
             stream,
@@ -318,33 +314,61 @@ def fetch_local_dblp_papers(
         ):
             if elem.tag == "inproceedings":
                 crossref_elem = elem.find("crossref")
-                crossref = crossref_elem.text.strip() if crossref_elem is not None and crossref_elem.text else ""
-                if crossref in selected_keys:
-                    key = elem.get("key", "")
-                    title_elem = elem.find("title")
-                    title = "".join(title_elem.itertext()).strip() if title_elem is not None else ""
-                    authors = [
-                        "".join(author.itertext()).strip()
-                        for author in elem.findall("author")
-                        if "".join(author.itertext()).strip()
-                    ]
-                    ee_links = [ee.text.strip() for ee in elem.findall("ee") if ee.text and ee.text.strip()]
-                    paper = {
-                        "key": key,
-                        "mdate": elem.get("mdate", ""),
-                        "title": title,
-                        "authors": authors,
-                        "venue": volume_to_venue[crossref],
-                        "ee": ee_links[0] if ee_links else "",
-                        "dblp_url": f"https://dblp.org/rec/{key}" if key else "",
-                    }
-                    if len(ee_links) > 1:
-                        paper["ee_others"] = ee_links[1:]
-                    papers.append(paper)
-            if elem.tag in {"article", "inproceedings", "proceedings", "book", "incollection", "phdthesis", "mastersthesis", "www", "data", "person"}:
+                crossref = (
+                    crossref_elem.text.strip()
+                    if crossref_elem is not None and crossref_elem.text
+                    else ""
+                )
+
+                if crossref in selected_volumes:
+                    matched_papers += 1
+                    paper_mdate = elem.get("mdate", "")
+                    try:
+                        paper_date = datetime.strptime(paper_mdate, "%Y-%m-%d").date()
+                    except ValueError:
+                        missing_mdate += 1
+                        paper_date = None
+
+                    if paper_date is None or paper_date < threshold:
+                        skipped_old_papers += 1
+                    else:
+                        key = elem.get("key", "")
+                        title_elem = elem.find("title")
+                        title = "".join(title_elem.itertext()).strip() if title_elem is not None else ""
+                        authors = [
+                            "".join(author.itertext()).strip()
+                            for author in elem.findall("author")
+                            if "".join(author.itertext()).strip()
+                        ]
+                        ee_links = [
+                            ee.text.strip()
+                            for ee in elem.findall("ee")
+                            if ee.text and ee.text.strip()
+                        ]
+                        paper = {
+                            "key": key,
+                            "mdate": paper_mdate,
+                            "title": title,
+                            "authors": authors,
+                            "venue": volume_to_venue[crossref],
+                            "ee": ee_links[0] if ee_links else "",
+                            "dblp_url": f"https://dblp.org/rec/{key}" if key else "",
+                        }
+                        if len(ee_links) > 1:
+                            paper["ee_others"] = ee_links[1:]
+                        papers.append(paper)
+
+            if elem.tag in {
+                "article", "inproceedings", "proceedings", "book", "incollection",
+                "phdthesis", "mastersthesis", "www", "data", "person",
+            }:
                 elem.clear()
 
-    logger.info("Extracted %d papers from local DBLP dataset", len(papers))
+    logger.info("Matched %d papers in configured proceedings", matched_papers)
+    logger.info("Skipped %d papers outside lookback or without valid mdate", skipped_old_papers)
+    if missing_mdate:
+        logger.warning("%d matching papers had missing/invalid mdate", missing_mdate)
+    logger.info("Extracted %d recently modified papers from local DBLP dataset", len(papers))
     return papers
 
 
@@ -533,21 +557,44 @@ def run_pipeline(conferences_config: ConferencesConfig,
 
     from dblp_dataset import ensure_dblp_dataset
 
-    # Download once on a fresh clone, then reuse the local dataset.
-    ensure_dblp_dataset(os.path.dirname(local_dataset))
+    # Reuse the local dump by default. Set DBLP_FORCE_REFRESH=true for the
+    # scheduled GitHub Actions run to retrieve the latest official snapshot.
+    force_refresh = os.getenv("DBLP_FORCE_REFRESH", "false").strip().lower() in {
+        "1", "true", "yes", "y"
+    }
+    ensure_dblp_dataset(
+        os.path.dirname(local_dataset),
+        force_refresh=force_refresh,
+    )
     logger.info("Using local DBLP XML dataset; per-conference HTTP scraping is disabled")
     all_papers = fetch_local_dblp_papers(local_dataset, conferences_config)
 
-    # ========== PHASE 2: Abstract Enrichment ==========
+    # ========== PHASE 2: Persistent deduplication + Abstract Enrichment ==========
     logger.info("\n" + "=" * 60)
-    logger.info("PHASE 2: Fetching abstracts via Semantic Scholar")
+    logger.info("PHASE 2: Persisting papers and fetching missing abstracts")
     logger.info("=" * 60)
+
+    database = None
+    if os.getenv("DATABASE_URL", "").strip():
+        from database import PaperDatabase
+        database = PaperDatabase()
+        database.initialize()
+        inserted_or_refreshed = database.upsert_discovered_papers(all_papers)
+        logger.info("Upserted %d discovered DBLP records (DBLP key is unique)", inserted_or_refreshed)
+        papers_to_enrich = database.get_pending_enrichment(retry_after_days=7)
+        logger.info("%d papers currently need abstract enrichment", len(papers_to_enrich))
+    else:
+        logger.warning(
+            "DATABASE_URL is not set: using legacy file-only processing; "
+            "persistent deduplication is disabled"
+        )
+        papers_to_enrich = all_papers
 
     enriched_papers = []
     unenriched_papers = []
-    total = len(all_papers)
+    total = len(papers_to_enrich)
 
-    for i, paper in enumerate(all_papers):
+    for i, paper in enumerate(papers_to_enrich):
         title_short = paper.get("title", "")[:60]
         logger.info(f"[{i + 1}/{total}] {title_short}...")
 
@@ -557,10 +604,16 @@ def run_pipeline(conferences_config: ConferencesConfig,
         if abstract:
             paper["abstract"] = abstract
             enriched_papers.append(paper)
-            logger.info(f"  ✓ Abstract found ({len(abstract)} chars)")
+            if database:
+                database.mark_enrichment(paper["key"], abstract)
+            logger.info(f"  Abstract found ({len(abstract)} chars)")
         else:
             unenriched_papers.append(paper)
-            logger.info("  ✗ No abstract")
+            if database:
+                database.mark_enrichment(
+                    paper["key"], None, error="No abstract returned by Semantic Scholar"
+                )
+            logger.info("  No abstract; will retry after 7 days")
 
     # ========== PHASE 3: Write Outputs ==========
     logger.info("\n" + "=" * 60)
@@ -582,7 +635,10 @@ def run_pipeline(conferences_config: ConferencesConfig,
     logger.info("\n" + "=" * 60)
     logger.info("EXTRACTION COMPLETE")
     logger.info("=" * 60)
-    logger.info(f"  Total papers from new volumes: {len(all_papers)}")
+    logger.info(f"  Newly discovered papers in DBLP lookback: {len(all_papers)}")
+    if database:
+        counts = database.get_paper_counts()
+        logger.info("  PostgreSQL totals: %s", counts)
     logger.info(f"  With abstract: {len(enriched_papers)}")
     logger.info(f"  Without abstract: {len(unenriched_papers)}")
     logger.info(f"  → {output_enriched} — ready for classification")
@@ -618,7 +674,7 @@ if __name__ == "__main__":
     logger.info("Starting Papers Extractor Pipeline")
     logger.info(f"  Conferences: {len(config.conferences.urls)}")
     logger.info(f"  Max volumes/conference: {config.conferences.max_volumes}")
-    logger.info(f"  Volume date filter: last {config.conferences.volume_date_filter_days} days")
+    logger.info(f"  Individual paper mdate lookback: last {config.conferences.volume_date_filter_days} days")
     logger.info(f"  Output enriched: {output_enriched}")
     logger.info(f"  Output unenriched: {output_unenriched}")
     logger.info("")

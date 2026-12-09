@@ -39,7 +39,7 @@ research_topics:
       - "<@U04HALEGCD7>" # "@Leonid Kondrashov"
       - "<@U04HVNW03QQ>" # "@Park JooYoung"
     slack_channel: "C086LJ25U8L" # serverless-systems
-  
+
   - name: "Agentic Execution Environment"
     slack_users:
       - "<@U04HALEGCD7>" # "@Leonid Kondrashov"

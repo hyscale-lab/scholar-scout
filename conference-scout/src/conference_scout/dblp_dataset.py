@@ -20,6 +20,12 @@ CHUNK_SIZE = 1024 * 1024
 
 
 def _looks_valid(path: Path) -> bool:
+    """Perform a quick check before reusing an existing dataset file.
+
+    Full gzip integrity validation is performed on newly downloaded files.
+    Avoid decompressing the entire 1.1 GB dump just to decide whether to reuse
+    an existing local copy.
+    """
     if not path.is_file() or path.stat().st_size == 0:
         return False
     if path.name == "dblp.xml.gz":
@@ -54,15 +60,15 @@ def _download(url: str, target: Path) -> None:
                         received += len(chunk)
             if expected is not None and received != int(expected):
                 raise IOError(f"Incomplete download: {received} of {expected} bytes")
-        if not _looks_valid(partial.with_name(target.name)):
-            # Validation below uses the final filename's expected file type.
-            if target.name == "dblp.xml.gz":
-                with partial.open("rb") as stream:
-                    valid = partial.stat().st_size >= 1024 * 1024 and stream.read(2) == b"\x1f\x8b"
-            else:
-                valid = partial.stat().st_size > 100
-            if not valid:
-                raise IOError(f"Downloaded file is not a valid {target.name}")
+        # Validate the temporary file before replacing the existing good copy.
+        if target.name == "dblp.xml.gz":
+            if partial.stat().st_size < 1024 * 1024:
+                raise IOError(f"Downloaded file is too small to be a valid {target.name}")
+            with gzip.open(partial, "rb") as compressed:
+                while compressed.read(CHUNK_SIZE):
+                    pass
+        elif partial.stat().st_size <= 100:
+            raise IOError(f"Downloaded file is not a valid {target.name}")
         os.replace(partial, target)
         logger.info("Downloaded %s (%.1f MB)", target.name, received / 1048576)
     except Exception:
@@ -70,17 +76,35 @@ def _download(url: str, target: Path) -> None:
         raise
 
 
-def ensure_dblp_dataset(dataset_dir: str | Path) -> Path:
-    """Return the DBLP gzip path, downloading missing files if necessary."""
+def ensure_dblp_dataset(
+    dataset_dir: str | Path,
+    force_refresh: bool = False,
+) -> Path:
+    """Ensure the DBLP XML dump and DTD exist, optionally refreshing both.
+
+    Args:
+        dataset_dir: Directory in which ``dblp.xml.gz`` and ``dblp.dtd`` live.
+        force_refresh: If True, download the latest official files even when
+            valid local copies already exist. Existing files are replaced only
+            after their corresponding downloads complete successfully.
+
+    Returns:
+        Path to the local ``dblp.xml.gz`` file.
+    """
     directory = Path(dataset_dir)
     directory.mkdir(parents=True, exist_ok=True)
+
     for filename, url in DBLP_FILES.items():
         target = directory / filename
-        if _looks_valid(target):
+        if not force_refresh and _looks_valid(target):
             logger.info("Reusing existing DBLP file: %s", target)
             continue
-        if target.exists():
+
+        if force_refresh and target.exists():
+            logger.info("Refreshing DBLP file: %s", target)
+        elif target.exists():
             logger.warning("Replacing missing/invalid DBLP file: %s", target)
+
         try:
             _download(url, target)
         except (requests.RequestException, OSError, ValueError) as exc:
@@ -89,4 +113,5 @@ def ensure_dblp_dataset(dataset_dir: str | Path) -> Path:
                 "Check connectivity or manually place the official DBLP files "
                 f"in {directory}. Original error: {exc}"
             ) from exc
+
     return directory / "dblp.xml.gz"
